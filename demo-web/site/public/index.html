@@ -51,7 +51,10 @@
 </main>
 
 <main class="page" id="view-results" hidden>
-  <h1>200 sentences from research papers</h1>
+  <div class="r-tools">
+    <div class="seg" id="r-set" role="tablist" aria-label="Sentence set"></div>
+  </div>
+  <h1 id="r-heading"><span class="skeleton sk-head"></span></h1>
   <div class="facts" id="r-metrics">
     <div class="metric"><span class="figure skeleton sk-fig"></span></div>
     <div class="metric"><span class="figure skeleton sk-fig"></span></div>
@@ -61,11 +64,11 @@
   <div class="r-tools">
     <div class="seg" id="r-system" role="tablist" aria-label="System"></div>
   </div>
-  <section class="card r-text" aria-label="All 200 sentences">
+  <section class="card r-text" aria-label="All sentences">
     <div class="legend" id="r-legend"></div>
     <div id="r-body"></div>
   </section>
-  <p class="r-note" id="r-note" hidden>Sentences collected by Chhoeng from arXiv and NBER papers (100 political science, 100 business), each run on its own. Hover a sentence for its paper. Meaning score: NLI entailment, both directions.</p>
+  <p class="r-note" id="r-note" hidden></p>
 </main>
 
 <footer class="foot">ClearText · CS 4701 · No LLMs · Your text is never saved</footer>

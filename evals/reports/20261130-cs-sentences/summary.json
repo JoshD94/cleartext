@@ -1,0 +1,122 @@
+{
+ "all": {
+  "sentences": 100,
+  "systems": {
+   "default": {
+    "changed": 67,
+    "errors": 0,
+    "fk_before_all": 18.715,
+    "fk_after_all": 15.288,
+    "fk_before_changed": 19.107,
+    "fk_after_changed": 13.993,
+    "nli_mean_changed": 0.972,
+    "nli_forward_changed": 0.982,
+    "nli_backward_changed": 0.961,
+    "nli_below_080": 2,
+    "nli_abstained": 0,
+    "stage_changed": {
+     "f2": 62,
+     "structure": 0,
+     "words": 20
+    },
+    "structure_ops": {},
+    "items_lost": {
+     "numbers": 0,
+     "negations": 0,
+     "names": 0
+    }
+   },
+   "passive_auto": {
+    "changed": 7,
+    "errors": 0,
+    "fk_before_all": 18.715,
+    "fk_after_all": 18.738,
+    "fk_before_changed": 19.771,
+    "fk_after_changed": 20.1,
+    "nli_mean_changed": 0.908,
+    "nli_forward_changed": 0.836,
+    "nli_backward_changed": 0.981,
+    "nli_below_080": 1,
+    "nli_abstained": 0
+   },
+   "passive_by": {
+    "changed": 0,
+    "errors": 0,
+    "fk_before_all": 18.715,
+    "fk_after_all": 18.715,
+    "fk_before_changed": null,
+    "fk_after_changed": null,
+    "nli_mean_changed": null,
+    "nli_forward_changed": null,
+    "nli_backward_changed": null,
+    "nli_below_080": 0,
+    "nli_abstained": 0
+   }
+  },
+  "passive_auto_vs_default": {
+   "passive_auto_changed": 7,
+   "default_also_changed": 6,
+   "default_structure_changed": 0
+  }
+ },
+ "computer_science": {
+  "sentences": 100,
+  "systems": {
+   "default": {
+    "changed": 67,
+    "errors": 0,
+    "fk_before_all": 18.715,
+    "fk_after_all": 15.288,
+    "fk_before_changed": 19.107,
+    "fk_after_changed": 13.993,
+    "nli_mean_changed": 0.972,
+    "nli_forward_changed": 0.982,
+    "nli_backward_changed": 0.961,
+    "nli_below_080": 2,
+    "nli_abstained": 0,
+    "stage_changed": {
+     "f2": 62,
+     "structure": 0,
+     "words": 20
+    },
+    "structure_ops": {},
+    "items_lost": {
+     "numbers": 0,
+     "negations": 0,
+     "names": 0
+    }
+   },
+   "passive_auto": {
+    "changed": 7,
+    "errors": 0,
+    "fk_before_all": 18.715,
+    "fk_after_all": 18.738,
+    "fk_before_changed": 19.771,
+    "fk_after_changed": 20.1,
+    "nli_mean_changed": 0.908,
+    "nli_forward_changed": 0.836,
+    "nli_backward_changed": 0.981,
+    "nli_below_080": 1,
+    "nli_abstained": 0
+   },
+   "passive_by": {
+    "changed": 0,
+    "errors": 0,
+    "fk_before_all": 18.715,
+    "fk_after_all": 18.715,
+    "fk_before_changed": null,
+    "fk_after_changed": null,
+    "nli_mean_changed": null,
+    "nli_forward_changed": null,
+    "nli_backward_changed": null,
+    "nli_below_080": 0,
+    "nli_abstained": 0
+   }
+  },
+  "passive_auto_vs_default": {
+   "passive_auto_changed": 7,
+   "default_also_changed": 6,
+   "default_structure_changed": 0
+  }
+ }
+}

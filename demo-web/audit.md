@@ -62,3 +62,12 @@ legend on top: split (blue), passive to active (violet), simpler word (amber). T
 hues break the one-accent rule at Joshua's request; tints stay soft and have dark-mode
 values. ClearText changes always diff word by word; the converter's rewrites keep the
 whole-sentence strike. Hovering a sentence shows its paper.
+
+## Results tab with two sentence sets (2026-11-30)
+
+A sentence-set switch above the title picks Chhoeng's 200 politics and business
+sentences or Kea-Roy's 100 computer science sentences. Each set has its own title,
+metrics, comparison table, highlighted text (CS grouped by its ten fields) and note;
+the system switch and colours are unchanged. `#results/cs` links straight to the CS
+set. A legend entry with a count of zero is left out (structure v4 never fired on CS).
+Same segmented control as the other two, so no new pattern.
