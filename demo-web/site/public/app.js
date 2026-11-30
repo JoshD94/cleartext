@@ -333,32 +333,63 @@ function select(seg, btn) {
 }
 
 const nav = $("nav");
-let results = null, system = "default";
+let results = null, loading = null, set = null, system = "default";
 
-function showView(view, animate = true) {
+function showView(hash, animate = true) {
+  let [view, want] = hash.split("/");
   const btn = nav.querySelector(`[data-view="${view}"]`) || nav.querySelector('[data-view="try"]');
   view = btn.dataset.view;
   select(nav, btn);
   if (!animate) placePill(nav, false);
   $("view-try").hidden = view !== "try";
   $("view-results").hidden = view !== "results";
-  if (view === "results") { placePill($("r-system"), false); loadResults(); }
+  if (view === "results") {
+    document.querySelectorAll("#view-results .seg").forEach((s) => placePill(s, false));
+    loadResults(want);
+  }
 }
 nav.addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
   const view = btn.dataset.view;
-  history.replaceState(null, "", view === "try" ? location.pathname : `#${view}`);
+  history.replaceState(null, "", view === "try" ? location.pathname : view === "results" && set ? `#results/${set.key}` : `#${view}`);
   showView(view);
 });
 window.addEventListener("hashchange", () => showView(location.hash.slice(1) || "try"));
 window.addEventListener("resize", () => document.querySelectorAll(".seg").forEach((s) => placePill(s, false)));
 
-async function loadResults() {
-  if (results) return;
-  try { results = await (await fetch("results.json")).json(); } catch { return; }
+async function loadResults(want) {
+  if (!results) {
+    loading ||= fetch("results.json").then((r) => r.json()).catch(() => null);
+    const data = await loading;
+    if (!data) { loading = null; return; }
+    if (results) return showSet(want);
+    results = data;
+    const seg = $("r-set");
+    seg.innerHTML = results.sets.map((x) =>
+      `<button type="button" role="tab" data-set="${x.key}" aria-selected="false">${esc(x.label)} <span class="n">${x.sentences}</span></button>`).join("");
+    seg.onclick = (e) => {
+      const btn = e.target.closest("button");
+      if (!btn || btn.dataset.set === set.key) return;
+      history.replaceState(null, "", `#results/${btn.dataset.set}`);
+      showSet(btn.dataset.set);
+    };
+  }
+  showSet(want);
+}
+
+function showSet(key) {
+  const next = results.sets.find((x) => x.key === key) || set || results.sets[0];
+  if (next === set) return;
+  const first = !set;
+  set = next;
+  const seg = $("r-set");
+  select(seg, seg.querySelector(`[data-set="${set.key}"]`));
+  if (first) requestAnimationFrame(() => placePill(seg, false));
+  $("r-heading").textContent = set.heading;
   renderResultsSummary();
   renderText();
+  $("r-note").textContent = `${set.note} Hover a sentence for its paper. Meaning score: NLI entailment, both directions.`;
   $("r-note").hidden = false;
 }
 
@@ -366,17 +397,18 @@ const fmt1 = (x) => Number(x).toFixed(1);
 const gradeHTML = (g) => `<span class="was">${fmt1(g[0])}</span>${icon("arrow")}<span>${fmt1(g[1])}</span>`;
 
 function renderResultsSummary() {
-  const d = results.systems.default, p = results.systems.passive_auto;
+  const d = set.systems.default, p = set.systems.passive_auto;
   $("r-metrics").innerHTML = `
-    <div class="metric"><span class="figure">${d.changed}<span class="was">/ ${results.sentences}</span></span><span class="what">Sentences<br>changed</span></div>
+    <div class="metric"><span class="figure">${d.changed}<span class="was">/ ${set.sentences}</span></span><span class="what">Sentences<br>changed</span></div>
     <div class="metric" title="Numbers, negations and names"><span class="figure">${d.lost}</span><span class="what">Facts<br>lost</span></div>
     <div class="metric"><span class="figure">${gradeHTML(d.grade)}</span><span class="what">School grade of<br>changed sentences</span></div>`;
-  const row = (s, name) => `<tr><td>${name}</td><td>${s.changed}</td><td>${fmt1(s.grade[0])} → ${fmt1(s.grade[1])}</td><td>${s.nli.toFixed(2)}</td><td>${s.below080}</td></tr>`;
+  const row = (s, name) => s.changed ? `<tr><td>${name}</td><td>${s.changed}</td><td>${fmt1(s.grade[0])} → ${fmt1(s.grade[1])}</td><td>${s.nli.toFixed(2)}</td><td>${s.below080}</td></tr>`
+    : `<tr><td>${name}</td><td>0</td><td>–</td><td>–</td><td>–</td></tr>`;
   $("r-compare").innerHTML = `<h2>Against Chhoeng's passive converter</h2>
     <table class="r-table"><thead><tr><th></th><th>Changed</th><th>Grade</th><th>Meaning</th><th title="Meaning score below 0.80">&lt; 0.80</th></tr></thead>
     <tbody>${row(d, "ClearText")}${row(p, "Passive converter")}</tbody></table>`;
   const seg = $("r-system");
-  seg.innerHTML = Object.entries(results.systems).map(([k, s]) =>
+  seg.innerHTML = Object.entries(set.systems).map(([k, s]) =>
     `<button type="button" role="tab" data-system="${k}" aria-selected="${k === system}">${esc(s.name)} <span class="n">${s.changed}</span></button>`).join("");
   seg.onclick = (e) => {
     const btn = e.target.closest("button");
@@ -399,10 +431,10 @@ function kindFor(x) {
 }
 
 function renderText() {
-  const s = results.systems[system];
+  const s = set.systems[system];
   $("r-legend").innerHTML = s.legend.map((l) =>
     `<span class="key"><span class="swatch k-${l.kind}"></span>${esc(l.label)} <span class="n">${l.count}</span></span>`).join("");
-  $("r-body").innerHTML = results.groups.map((g) => {
+  $("r-body").innerHTML = set.groups.map((g) => {
     const paras = [];
     for (let i = 0; i < g.sentences.length; i += 5) paras.push(g.sentences.slice(i, i + 5));
     return `<h3>${esc(g.domain)}</h3>${paras.map((para) => `<p class="passage">${para.map((x) => {
