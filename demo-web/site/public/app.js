@@ -333,7 +333,7 @@ function select(seg, btn) {
 }
 
 const nav = $("nav");
-let results = null, set = null, system = "default";
+let results = null, loading = null, set = null, system = "default";
 
 function showView(hash, animate = true) {
   let [view, want] = hash.split("/");
@@ -352,7 +352,7 @@ nav.addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
   const view = btn.dataset.view;
-  history.replaceState(null, "", view === "try" ? location.pathname : `#${view}`);
+  history.replaceState(null, "", view === "try" ? location.pathname : view === "results" && set ? `#results/${set.key}` : `#${view}`);
   showView(view);
 });
 window.addEventListener("hashchange", () => showView(location.hash.slice(1) || "try"));
@@ -360,7 +360,11 @@ window.addEventListener("resize", () => document.querySelectorAll(".seg").forEac
 
 async function loadResults(want) {
   if (!results) {
-    try { results = await (await fetch("results.json")).json(); } catch { return; }
+    loading ||= fetch("results.json").then((r) => r.json()).catch(() => null);
+    const data = await loading;
+    if (!data) { loading = null; return; }
+    if (results) return showSet(want);
+    results = data;
     const seg = $("r-set");
     seg.innerHTML = results.sets.map((x) =>
       `<button type="button" role="tab" data-set="${x.key}" aria-selected="false">${esc(x.label)} <span class="n">${x.sentences}</span></button>`).join("");
