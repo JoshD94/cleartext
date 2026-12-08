@@ -11,7 +11,7 @@ outputs, evaluation reports and reproducible experiments.
 - `models/tests/`: model, parser and experiment contract checks.
 - `models/docs/`: decisions and limitations, with links to aggregate evidence.
 - `models/evidence/`: committed aggregate results and manifests.
-- `evals/`: Kea-Roy's readability/preservation suite and pipeline adapters.
+- `evals/`: Kea-Roy's metrics and study runners; `evals/reports/README.md` indexes studies.
 - `evals/reports/20261021-v7/`: the six-passage submitted-report baseline.
 - `demo-web/`: public demo of the default pipeline (see its README).
 
